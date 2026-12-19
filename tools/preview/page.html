@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Skyring preview</title>
+<meta name="claude:search" content="Interactive preview of the Skyring watch face for Pebble Round 2. Change the time, date, weather, battery and status icons.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light dark}body{margin:auto;background:Canvas;color:CanvasText;font:16px system-ui;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);max-width:360px}
+canvas{width:100%;max-width:320px;display:block;margin:0 auto 16px;border-radius:50%;background:#000;image-rendering:pixelated}label{display:block;margin:10px 0}input,select{width:100%}input[type=checkbox]{width:auto}</style>
+<canvas id="v" width="260" height="260"></canvas>
+<label>Weather picture<select id="pic"></select></label>
+<label>Time <b id="tl"></b><input id="time" type="range" min="0" max="1439" value="681"></label>
+<label>Date<input id="date" type="date" value="2026-12-13"></label>
+<label><input id="h24" type="checkbox"> 24-hour time</label>
+<label><input id="chg" type="checkbox"> Battery charging</label>
+<label><input id="conn" type="checkbox" checked> Phone connected</label>
+<label>Battery %<input id="bat" type="range" min="0" max="100" step="10" value="70"></label>
+<label>Wind (km/h)<input id="wind" type="range" min="0" max="60" value="18"></label>
+<label>Wind range today, low<input id="wlo" type="range" min="0" max="60" value="6"></label>
+<label>Wind range today, high<input id="whi" type="range" min="0" max="60" value="34"></label>
+<label>Feels like (°C)<input id="temp" type="range" min="-30" max="40" value="-4"></label>
+<label>Real temperature now<input id="real" type="range" min="-30" max="40" value="-3"></label>
+<label>Today's low<input id="lo" type="range" min="-30" max="40" value="-6"></label>
+<label>Today's high<input id="hi" type="range" min="-30" max="40" value="2"></label>
+<script>
+const $ = id => document.getElementById(id), X = $('v').getContext('2d');
+const ART = /*ART*/.map(b => Uint8Array.from(atob(b), c => c.charCodeAt(0)));
+const NAMES = /*NAMES*/;
+let stroke = 'rgb(0,0,0)';
+const atan2_lookup = (y, x) => (Math.atan2(y, x) / (2 * Math.PI) * 65536 + 65536) % 65536 | 0;
+const sin_lookup = a => Math.sin(a / 65536 * 2 * Math.PI) * 65535 | 0, cos_lookup = a => Math.cos(a / 65536 * 2 * Math.PI) * 65535 | 0;
+const js_stroke = a => { stroke = 'rgb(' + [a >> 4 & 3, a >> 2 & 3, a & 3].map(v => v * 85) + ')'; };
+const js_pixel = (x, y) => { X.fillStyle = stroke; X.fillRect(x, y, 1, 1); };
+const js_is24 = () => $('h24').checked;
+/*CODE*/
+NAMES.forEach((n, i) => $('pic').add(new Option(n, i)));
+function draw() {
+  const m = +$('time').value, d = new Date($('date').value + 'T12:00'), pic = +$('pic').value;
+  $('tl').textContent = (m / 60 | 0) + ':' + String(m % 60).padStart(2, '0');
+  X.fillStyle = '#000'; X.fillRect(0, 0, 260, 260);
+  new Uint8Array(memory.buffer).set(ART[pic], art_ptr());
+  let phase = ((d / 1000 + (m - 720) * 60 - 947182440) % 2551443) / 2551443 * 1000 | 0;
+  if (phase < 0) phase += 1000;
+  render(m / 60 | 0, m % 60, +$('temp').value, +$('wind').value, +$('bat').value, d.getDay() || 0, d.getDate() || 1, d.getMonth() + 1 || 1,
+         +$('real').value, +$('lo').value, +$('hi').value, +$('wlo').value, +$('whi').value, phase,
+         $('chg').checked ? 1 : 0, $('conn').checked ? 1 : 0);
+}
+document.addEventListener('input', draw);
+draw();
+</script>
