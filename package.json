@@ -1,38 +1,45 @@
 {
-  "name": "skyring",
-  "author": "novatorem",
-  "version": "1.0.0",
-  "dependencies": {},
-  "pebble": {
-    "displayName": "Skyring",
-    "uuid": "8f3c2a1e-6b4d-4e9a-9c57-2d81f0a6b3e4",
-    "sdkVersion": "3",
-    "enableMultiJS": true,
-    "targetPlatforms": [
-      "gabbro"
-    ],
-    "watchapp": {
-      "watchface": true
+    "author": "novatorem",
+    "dependencies": {},
+    "keywords": [],
+    "name": "skyring",
+    "pebble": {
+        "capabilities": [
+            "location"
+        ],
+        "displayName": "Skyring",
+        "enableMultiJS": true,
+        "manifestVersion": 2,
+        "messageKeys": [
+            "TEMP",
+            "REAL",
+            "LO",
+            "HI",
+            "WIND",
+            "WLO",
+            "WHI",
+            "RISE",
+            "SET",
+            "ART",
+            "REQ"
+        ],
+        "projectType": "native",
+        "resources": {
+            "media": []
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "gabbro"
+        ],
+        "usesPermissions": [
+            "Internet",
+            "Location",
+            "Timeline"
+        ],
+        "uuid": "8f3c2a1e-6b4d-4e9a-9c57-2d81f0a6b3e4",
+        "watchapp": {
+            "watchface": true
+        }
     },
-    "capabilities": [
-      "location"
-    ],
-    "messageKeys": [
-      "TEMP",
-      "REAL",
-      "LO",
-      "HI",
-      "WIND",
-      "WLO",
-      "WHI",
-      "RISE",
-      "SET",
-      "ART",
-      "REQ"
-    ],
-    "resources": {
-      "media": []
-    }
-  },
-  "description": "Minimalist weather watchface for Pebble Round 2 with smooth diagonal gradients, near-black Japanese weather linework, and four dithered edge arcs."
+    "version": "1.0.0"
 }
